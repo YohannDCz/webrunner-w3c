@@ -39,6 +39,8 @@
 
  .game .zone .player-rpg {
    display: flex;
+   z-index: 1;
+   pointer-events: none;
    align-items: flex-end;
    position: absolute;
    /* background-color: aliceblue; */
@@ -209,7 +211,6 @@
 
    object-fit: cover;
    object-position: center;
-   width: 1440;
  }
 
  .background img {
@@ -218,6 +219,9 @@
 
  .pause {
    position: absolute;
+   z-index: 2;
+   border: none;
+   cursor: pointer;
    top: 32px;
    left: 40px;
    background-color: #000063;
@@ -239,4 +243,44 @@
    color: white;
    border: none;
    user-select: none;
+ }
+
+ /* ---- Scrolling: one transform animation per layer (GPU friendly) ---- */
+
+ .is-running .game .division,
+ .is-running .game .floor {
+   animation: translation var(--run-duration, 60s) linear forwards;
+   will-change: transform;
+ }
+
+ .is-running .foreground {
+   animation: foreground 60s linear forwards;
+   will-change: transform;
+ }
+
+ .is-paused .game .division,
+ .is-paused .game .floor,
+ .is-paused .foreground,
+ .is-paused .player-rpg {
+   animation-play-state: paused;
+ }
+
+ @keyframes translation {
+   from {
+     transform: translateX(0);
+   }
+
+   to {
+     transform: translateX(-15840px);
+   }
+ }
+
+ @keyframes foreground {
+   from {
+     transform: translateX(0);
+   }
+
+   to {
+     transform: translateX(-2016px);
+   }
  }

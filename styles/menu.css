@@ -1,0 +1,72 @@
+/* In-page pause menu, shared by the game and the editor. */
+
+.pause-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: url('../assets/background/pause.webp') center / cover no-repeat;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    user-select: none;
+}
+
+.pause-menu[hidden] {
+    display: none;
+}
+
+.pause-menu .menu-title {
+    margin: 0;
+    font-family: Video, monospace;
+    font-size: 173px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.pause-menu .bouttons {
+    display: flex;
+    margin-top: 64px;
+    padding: 0;
+    list-style: none;
+}
+
+.pause-menu .bouttons a,
+.pause-menu .bouttons button {
+    display: inline-block;
+    margin-left: 30px;
+    padding: 23px 77px;
+    border: 1px solid #fff;
+    border-radius: 9999px;
+    background-color: #fff;
+    color: #000063;
+    font: inherit;
+    font-size: 45px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pause-menu .bouttons a:hover,
+.pause-menu .bouttons button:hover,
+.pause-menu .bouttons button:focus-visible {
+    border-color: #000063;
+    background-color: #000063;
+    color: #fff;
+}
+
+.pause-menu .bouttons .quit {
+    background-color: transparent;
+    color: #fff;
+}
+
+.pause-menu .bouttons .quit:hover {
+    border-color: #000063;
+    background-color: transparent;
+    color: #000063;
+}
+
+.pause-menu .bouttons li:first-child > * {
+    margin-left: 0;
+}
