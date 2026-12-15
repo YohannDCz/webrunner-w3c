@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Forest Run - Éditeur</title>
+        <link rel="icon" type="image/png" href="./assets/favicon.png">
+        <link rel="stylesheet" href="https://use.typekit.net/yga1zcx.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600&display=swap">
+        <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/editor.css">
+        <link rel="stylesheet" href="./styles/container.css">
+        <link rel="stylesheet" href="./styles/menu.css">
+    </head>
+    <body class="editor">
+        <div class="background">
+            <img src="./assets/images/ciel.webp" alt="" class="sky">
+        </div>
+        <div class="foreground">
+            <img src="./assets/images/arbres.webp" alt="" class="trees">
+        </div>
+
+        <div class="menu" role="menu">
+            <div class="options">
+                <div class="option add" role="menuitem" aria-haspopup="true">
+                    <p>Ajouter Un Block</p>
+                    <img src="./assets/images/icon_right-arrow.png" alt="" class="right-arrow">
+                </div>
+                <hr>
+                <div class="option edit" role="menuitem" aria-haspopup="true">
+                    <p>Modifier Un Block</p>
+                    <img src="./assets/images/icon_right-arrow.png" alt="" class="right-arrow">
+                </div>
+                <hr>
+                <div class="option delete" role="menuitem"><p>Supprimer Un Block</p></div>
+                <hr>
+                <div class="option download" role="menuitem"><p>Download .jmpr</p></div>
+            </div>
+            <div class="addMenu" hidden>
+                <div class="add1" role="menuitem" data-type="A"><p>Ajouter Un Block A</p></div>
+                <div class="add1" role="menuitem" data-type="B"><p>Ajouter Un Block B</p></div>
+                <div class="add1" role="menuitem" data-type="C"><p>Ajouter Un Block C</p></div>
+            </div>
+            <div class="editMenu" hidden>
+                <div class="edit1" role="menuitem" data-type="A"><p>Remplacer par A</p></div>
+                <div class="edit1" role="menuitem" data-type="B"><p>Remplacer par B</p></div>
+                <div class="edit1" role="menuitem" data-type="C"><p>Remplacer par C</p></div>
+            </div>
+        </div>
+
+        <button type="button" class="pause">Pause</button>
+        <div class="num" aria-live="polite">Nombre de blocks: 0 / 144</div>
+
+        <div class="game">
+            <div class="zone">
+                <div class="player-rpg" id="player-rpg">
+                    <div class="runner" id="runner">
+                        <img src="./assets/images/runner/runner_debout.png" alt="Le coureur">
+                    </div>
+                </div>
+                <section class="division"></section>
+            </div>
+            <div class="floor"></div>
+        </div>
+
+        <div class="pause-menu" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+            <h1 id="pause-title" class="menu-title">Pause</h1>
+            <ul class="bouttons">
+                <li><button type="button" class="resume">Resume</button></li>
+                <li><a class="quit" href="./index.html">Quit</a></li>
+            </ul>
+        </div>
+
+        <script src="./scripts/core.js"></script>
+        <script src="./scripts/level.js"></script>
+        <script src="./scripts/editor.js"></script>
+    </body>
+</html>

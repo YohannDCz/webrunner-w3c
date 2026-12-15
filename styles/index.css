@@ -7,7 +7,7 @@
 
 
 body {
-    background-image: url('../assets/background/home.png');
+    background-image: url('../assets/background/home.webp');
     height: 100vh;
     background-size: cover;
     background-position: center;
@@ -35,8 +35,7 @@ header {
     display: flex;
     align-items: center;
     font-family: 'IBM Plex Sans', sans-serif;
-    ;
-    font-weight: medium;
+    font-weight: 500;
 }
 
 .nav p {
@@ -91,12 +90,14 @@ a:hover {
     margin: 25px;
     background-color: transparent;
     border: 1px solid #fff;
-
+    cursor: pointer;
+    padding: 0;
 }
 
 
 
-.niveau a:hover {
+.niveau .skip:hover,
+.niveau .skip:focus-visible {
     color: #000063;
     border: 1px solid #000063;
     transform: translate(0px, -6px);
