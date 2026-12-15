@@ -53,6 +53,39 @@ npm run test:e2e                 # parcours complets dans Chromium
 
 Les tests navigateur jouent une partie avec un bot, vérifient la pause, le game over, la victoire avec le score, l'éditeur (ajout, remplacement, suppression, téléchargement) et le réglage du son.
 
+## Modifications du 15 décembre 2026
+
+Nettoyage, refactorisation, corrections, optimisation et tests ([PR 1](https://github.com/YohannDCz/webrunner-w3c/pull/1)).
+
+### Nettoyage
+- Suppression des 30 copies en double créées par le Finder (`* 2.js`, `* 2.css`, `* 2.png`), des `.DS_Store` et des assets inutilisés (polices locales, `étoiles/`, `pieces/`, `bird.js`, `bird5.pn.png`).
+- Les 11 petits scripts globaux sont remplacés par `core.js`, `level.js`, `game.js`, `editor.js`, `home.js` et `result.js`. Le code mort (`readingJson.js`, blocs commentés) est retiré.
+- Les ~300 lignes de sol répétées dans `main.html` et `editor.html` sont générées en JavaScript.
+- `Editor.html` devient `editor.html` (et de même pour son script et sa feuille de style), `runner debout.png` devient `runner_debout.png`.
+
+### Corrections
+- Le lien « Editer » et les fichiers de l'éditeur donnaient une 404 sur un hébergement sensible à la casse (Vercel, GitHub Pages).
+- Le bouton Play et les images d'obstacles utilisaient des chemins `../` qui cassaient hors de la racine du site.
+- Le niveau choisi sur l'accueil est transmis au jeu (`main.html?level=N`) ; avant, le jeu lançait toujours le niveau 4. Restart rejoue le même niveau.
+- La pause est un menu dans la page qui fige la partie, au lieu de recharger le niveau.
+- La touche Échap fonctionne (`keydown` au lieu de `keypress`).
+- Les écrans de fin affichent le score final.
+- Éditeur : les ajouts et suppressions ne décalent plus les blocks visés, 144 blocks maximum, au moins 1 block, nom de fichier nettoyé, annulation du nom gérée, et la pause ne perd plus les modifications.
+- Une difficulté inconnue ne casse plus la vitesse, se relever ne dépend plus de n'importe quelle touche, les balises audio déclarent le bon type.
+- Sons de saut et d'accroupissement branchés, réglage du son fonctionnel (enregistré dans le navigateur). Les champs de touches, qui ne faisaient rien, affichent maintenant les commandes.
+
+### Optimisation
+- Une seule boucle `requestAnimationFrame` remplace plusieurs `setInterval` ; elle ne mesure que les prochains obstacles au lieu des 144 à chaque tick.
+- Le décor défile avec une animation `transform` par couche au lieu de 144 animations de `left`.
+- Oiseaux : une image et un minuteur partagé au lieu de 14 images et un `setInterval` chacun.
+- Images converties en WebP et redimensionnées quand l'affichage le permet : assets de 13,4 Mo à 1,9 Mo.
+- Requêtes Google Fonts réduites aux graisses utilisées.
+
+### Tests
+- `npm test` : 38 tests Node (logique, chaque fichier `.jmpr`, chaque lien et asset avec la casse exacte).
+- `npm run test:e2e` : 7 tests Playwright dans Chromium.
+- Un workflow GitHub Actions lance les deux à chaque push et pull request.
+
 ## Historique
 
 Projet d'école réalisé en équipe dans un délai court. La version d'origine avait plusieurs manques, corrigés depuis :
