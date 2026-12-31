@@ -4,6 +4,18 @@ Un jeu de course (runner) et son éditeur de niveaux, codés en HTML, CSS et Jav
 
 Sautez par-dessus les champignons, baissez-vous sous les oiseaux, et allez au bout du niveau.
 
+## Design
+
+Le jeu est prévu pour l'ordinateur : accueil, partie en cours et éditeur de niveaux.
+
+### Ordinateur
+
+<p align="center">
+  <img src="docs/screenshots/desktop-1.jpg" alt="Forest Run, ordinateur : Accueil" width="32%">
+  <img src="docs/screenshots/desktop-2.jpg" alt="Forest Run, ordinateur : Partie en cours" width="32%">
+  <img src="docs/screenshots/desktop-3.jpg" alt="Forest Run, ordinateur : Éditeur de niveaux" width="32%">
+</p>
+
 ## Jouer
 
 Les pages chargent les niveaux avec `fetch`, il faut donc un petit serveur local (ouvrir `index.html` directement depuis le disque ne marche pas) :
